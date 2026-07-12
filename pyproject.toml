@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dota-boot-bot"
+version = "1.0.0"
+description = "External computer-vision controller for Dota 2's boot minigame"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "ESFR" }]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: Microsoft :: Windows",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+  "mss>=9.0.1",
+  "opencv-python>=4.8.0",
+  "numpy>=1.24.0",
+  "keyboard>=0.13.5; platform_system == 'Windows'",
+  "pydirectinput>=1.0.4; platform_system == 'Windows'",
+  "dxcam>=0.3.0; platform_system == 'Windows'",
+]
+
+[project.scripts]
+dota-boot-bot = "boot_bot:main"
+
+[tool.setuptools]
+py-modules = ["boot_bot", "control", "tracking", "rect_physics", "board_geometry"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 110
+exclude = ["tests/fixtures"]
